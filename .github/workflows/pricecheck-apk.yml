@@ -1,0 +1,44 @@
+name: Build PriceCheck APK
+
+on:
+  push:
+    paths:
+      - "pricecheck/**"
+      - ".github/workflows/pricecheck-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pricecheck
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Test and build
+        run: ./gradlew --no-daemon testDebugUnitTest assembleRelease
+      - name: Name the APK
+        run: cp app/build/outputs/apk/release/app-release.apk PriceCheck.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PriceCheck-apk
+          path: pricecheck/PriceCheck.apk
+      - name: Publish to the pricecheck-latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="Latest PriceCheck build from ${GITHUB_REF_NAME} (${GITHUB_SHA::7}). Open this page on your Android phone and tap PriceCheck.apk to install."
+          if gh release view pricecheck-latest >/dev/null 2>&1; then
+            gh release upload pricecheck-latest PriceCheck.apk --clobber
+            gh release edit pricecheck-latest --notes "$notes"
+          else
+            gh release create pricecheck-latest PriceCheck.apk --title "PriceCheck for Android" --notes "$notes" --target "$GITHUB_SHA"
+          fi

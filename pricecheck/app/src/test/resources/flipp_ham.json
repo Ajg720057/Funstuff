@@ -1,0 +1,279 @@
+{
+ "items": [
+  {
+   "merchant_name": "Food 4 Less ",
+   "name": "Cook's Portion Ham",
+   "current_price": 0.79,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-26T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Food 4 Less ",
+   "name": "Dubuque Canned Ham",
+   "current_price": 15.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": null,
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-30T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Cook's Spiral Sliced Half Ham or Hormel Spiral Sliced Half Ham",
+   "current_price": 0.88,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Food 4 Less ",
+   "name": "Hormel Spiral Sliced Ham",
+   "current_price": 1.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb",
+   "sale_story": "Offer Valid 12/16-12/25 Only",
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-30T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Eckrich Salami, Krakus Ham or Land O Lakes American Cheese",
+   "current_price": 5.99,
+   "original_price": 7.99,
+   "pre_price_text": "for",
+   "post_price_text": null,
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Food 4 Less ",
+   "name": "Cook's Ham Steak",
+   "current_price": 5,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": null,
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-30T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Cook's Butt Portion Ham",
+   "current_price": 0.59,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb.",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Smithfield Spiral Hams",
+   "current_price": 3.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb.",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Mariano's",
+   "name": "Sugardale Smoked Half Ham",
+   "current_price": 0.79,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb With Card",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-26T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Mariano's",
+   "name": "Cook's or Kroger Spiral Hams",
+   "current_price": 0.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb With Card",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-30T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Smithfield Diced or Cubed Ham",
+   "current_price": 5,
+   "original_price": null,
+   "pre_price_text": "2/",
+   "post_price_text": null,
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Meijer",
+   "name": "Fresh from Meijer Whole Boneless Ham",
+   "current_price": 2.99,
+   "original_price": null,
+   "pre_price_text": "sale",
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Cook's Smoked Shank Portion Ham",
+   "current_price": 0.49,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb.",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Meijer",
+   "name": "Meijer Spiral Sliced Half Ham*",
+   "current_price": 0.85,
+   "original_price": null,
+   "pre_price_text": "sale price",
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Primo Taglio Ham or Provolone Cheese",
+   "current_price": 7.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb.",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Meijer",
+   "name": "Frederik's by Meijer Ham, Chicken or Turkey",
+   "current_price": 9.99,
+   "original_price": null,
+   "pre_price_text": "sale",
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Kentucky Legend Premium Whole Boneless Ham",
+   "current_price": 5.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "lb.",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Meijer",
+   "name": "Kentucky Legend Boneless Half Ham",
+   "current_price": 3.99,
+   "original_price": null,
+   "pre_price_text": "sale",
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Meijer",
+   "name": "Frederik's by Meijer Fresh Spiral Sliced Half Ham*",
+   "current_price": 2.99,
+   "original_price": null,
+   "pre_price_text": "sale",
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Meijer",
+   "name": "Smithfield Spiral Sliced Half Ham",
+   "current_price": 3.49,
+   "original_price": null,
+   "pre_price_text": "sale",
+   "post_price_text": "lb",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "ALDI",
+   "name": "APPLETON FARMS Spiral Sliced Half Ham",
+   "current_price": 2.19,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "Per Lb.",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-23T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Mariano's",
+   "name": "Holiday Ham or Turkey Dinner",
+   "current_price": 79.99,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": "ea",
+   "sale_story": null,
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-30T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Costco ",
+   "name": "D'Artagnan 13-piece Gourmet Roasting Ham & Luxury Charcuterie Gift Box, 12.5 lbs",
+   "current_price": 159.99,
+   "original_price": 209.99,
+   "pre_price_text": "Online Price",
+   "post_price_text": null,
+   "sale_story": "FEATURED SAVINGS",
+   "valid_from": "2026-12-14T05:00:00+00:00",
+   "valid_to": "2026-12-21T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "KENTUCKY LEGEND WHOLE OR HALF HAM",
+   "current_price": null,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": null,
+   "sale_story": "$3.00 OFF",
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2027-01-06T04:59:59+00:00"
+  },
+  {
+   "merchant_name": "Jewel-Osco",
+   "name": "Kentucky Legend Ham Steaks",
+   "current_price": null,
+   "original_price": null,
+   "pre_price_text": null,
+   "post_price_text": null,
+   "sale_story": "BUY 1 GET 1 FREE EXACT ITEM ONLY",
+   "valid_from": "2026-12-16T05:00:00+00:00",
+   "valid_to": "2026-12-25T04:59:59+00:00"
+  }
+ ]
+}
