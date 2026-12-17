@@ -2,6 +2,8 @@ package com.funstuff.pricecheck.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -64,6 +66,7 @@ import coil.compose.AsyncImage
 import com.funstuff.pricecheck.data.PriceResult
 import com.funstuff.pricecheck.data.PriceSource
 import com.funstuff.pricecheck.data.PriceText
+import com.funstuff.pricecheck.data.Refine
 import com.funstuff.pricecheck.data.StoreGroup
 import com.funstuff.pricecheck.data.Stores
 
@@ -72,7 +75,7 @@ private val QUICK_ITEMS = listOf(
     "Cheese", "Turkey", "Bananas", "Coffee", "Cereal", "Orange juice", "Pork chops", "Salmon",
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun SearchScreen(vm: PriceViewModel, onOpenSettings: () -> Unit) {
     val focus = LocalFocusManager.current
@@ -118,11 +121,11 @@ fun SearchScreen(vm: PriceViewModel, onOpenSettings: () -> Unit) {
 
             item {
                 SectionLabel("Stores")
-                LazyRow(
-                    contentPadding = PaddingValues(horizontal = 16.dp),
+                FlowRow(
+                    modifier = Modifier.padding(horizontal = 16.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    items(Stores.KNOWN) { store ->
+                    Stores.KNOWN.forEach { store ->
                         FilterChip(
                             selected = store in vm.picked,
                             onClick = { vm.togglePicked(store) },
@@ -149,11 +152,17 @@ fun SearchScreen(vm: PriceViewModel, onOpenSettings: () -> Unit) {
 
             if (outcome != null) {
                 items(outcome.notices) { Notice(it) }
+                val options = Refine.options(outcome.results, outcome.query, vm.refine)
+                if (options.isNotEmpty()) {
+                    item(key = "narrow") { NarrowDown(options, vm.refine, vm::toggleRefine, vm::clearRefine) }
+                }
+                val chosenLabels = options.filter { it.key in vm.refine }.map { it.label }
+                val what = (chosenLabels + outcome.query).joinToString(" ")
                 val total = outcome.groups.sumOf { it.results.size }
                 item {
                     Text(
-                        if (total == 0) "Nothing found for \"${outcome.query}\" this week."
-                        else "$total result${if (total == 1) "" else "s"} for \"${outcome.query}\"",
+                        if (total == 0) "Nothing found for \"$what\" this week."
+                        else "$total result${if (total == 1) "" else "s"} for \"$what\"",
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 12.dp),
                     )
@@ -162,7 +171,7 @@ fun SearchScreen(vm: PriceViewModel, onOpenSettings: () -> Unit) {
                 outcome.groups.forEachIndexed { i, group ->
                     if (i == firstOther) item(key = "others-label") { SectionLabel("Other stores nearby") }
                     item(key = "store-" + group.store) {
-                        StoreCard(group, outcome.query, onAddPrice = { addFor = group.store })
+                        StoreCard(group, what, onAddPrice = { addFor = group.store })
                     }
                 }
             }
@@ -176,6 +185,44 @@ fun SearchScreen(vm: PriceViewModel, onOpenSettings: () -> Unit) {
             onDismiss = { addFor = null },
             onSave = { item, price, unit -> vm.savePrice(store, item, price, unit); addFor = null },
         )
+    }
+}
+
+/**
+ * After a broad search, chips for the kinds of product found ("Spiral", "Half", "12 pack").
+ * Nothing is chosen at first, so every result shows; each chip you turn on keeps only the
+ * products that have it.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun NarrowDown(
+    options: List<Refine.Option>,
+    chosen: Set<String>,
+    onToggle: (String) -> Unit,
+    onClear: () -> Unit,
+) {
+    var showAll by rememberSaveable { mutableStateOf(false) }
+    val firstCount = 8
+    val shown = if (showAll) options else options.take(maxOf(firstCount, chosen.size))
+    SectionLabel("Narrow it down")
+    FlowRow(
+        modifier = Modifier.padding(horizontal = 16.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FilterChip(selected = chosen.isEmpty(), onClick = onClear, label = { Text("All") })
+        shown.forEach { o ->
+            val on = o.key in chosen
+            FilterChip(
+                selected = on,
+                onClick = { onToggle(o.key) },
+                label = { Text(if (on) o.label else "${o.label} · ${o.count}") },
+            )
+        }
+        if (options.size > shown.size || showAll) {
+            TextButton(onClick = { showAll = !showAll }) {
+                Text(if (showAll) "Fewer" else "More (${options.size - shown.size})")
+            }
+        }
     }
 }
 
@@ -238,8 +285,9 @@ private fun HowItWorks() {
         Spacer(Modifier.height(4.dp))
         Text(
             "• Sale prices come from this week's ads at stores near your ZIP code.\n" +
+                "• After a search, tap a chip under \"Narrow it down\", like Spiral or 12 pack, to keep just that item. Tap All to see everything again.\n" +
                 "• Mariano's regular prices come from Kroger, its parent company. Add a free Kroger key in Settings.\n" +
-                "• Jewel-Osco and ALDI don't publish regular prices. Note them with \"Add a regular price\" and they'll show up whenever there's no sale.",
+                "• Jewel-Osco, ALDI and Target don't publish regular prices. Note them with \"Add a regular price\" and they'll show up whenever there's no sale.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -273,7 +321,7 @@ private fun StoreCard(group: StoreGroup, query: String, onAddPrice: () -> Unit) 
 
             if (group.results.isEmpty()) {
                 Text(
-                    "No \"$query\" in this week's ad.",
+                    "No \"$query\" here this week.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

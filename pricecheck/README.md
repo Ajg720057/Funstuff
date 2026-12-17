@@ -1,8 +1,14 @@
 # PriceCheck
 
 An Android app that compares grocery prices at stores near you. Search for an item, such as
-**ham**, and see every ham product in this week's ads at Mariano's, Jewel-Osco, ALDI and other
-nearby stores, cheapest first, with the regular price where the store publishes it.
+**ham**, and see every ham product in this week's ads at Mariano's, Jewel-Osco, ALDI, Target and
+other nearby stores, cheapest first, with the regular price where the store publishes it.
+
+After a search, **Narrow it down** offers chips for the kinds of product found, such as
+*Spiral*, *Half* or *Boneless* for ham, or *12 pack*, *2 liter* or *Diet* for Coke. Everything
+shows at first; tap chips to keep just the item you want, or **All** to see everything again.
+A size chip like *12 pack* only keeps ads that print the size, so an ad that just says
+"Coca-Cola, Pepsi or Dr Pepper" drops out.
 
 ## Install on your phone
 
@@ -21,7 +27,8 @@ The APK is rebuilt by GitHub Actions each time anything in `pricecheck/` changes
 | Mariano's | Weekly ad | Kroger's public product API (free key, see below) |
 | Jewel-Osco | Weekly ad | Not published; save your own from the shelf tag |
 | ALDI | Weekly ad | Not published; save your own from the shelf tag |
-| Meijer, Tony's, Target, Costco and others | Weekly ad | Save your own |
+| Target | Weekly ad | Not published; save your own from the shelf tag |
+| Meijer, Tony's, Costco and others | Weekly ad | Save your own |
 
 - **Weekly ads** come from the search behind the Flipp weekly-ad app, for stores near your
   ZIP. It isn't an official, documented API, so it could change without notice. It needs no

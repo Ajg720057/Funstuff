@@ -32,8 +32,16 @@ class Settings(context: Context) {
         set(v) = prefs.edit().putString("kroger_loc_zip", v).apply()
 
     var pickedStores: Set<String>
-        get() = prefs.getStringSet("stores", null)?.toSet() ?: Stores.DEFAULT_PICKED
-        set(v) = prefs.edit().putStringSet("stores", v).apply()
+        get() {
+            val saved = prefs.getStringSet("stores", null)?.toSet() ?: return Stores.DEFAULT_PICKED
+            // Target became a default store in version 2: turn it on once for earlier picks.
+            if (!prefs.getBoolean("target_added", false)) {
+                prefs.edit().putBoolean("target_added", true).putStringSet("stores", saved + Stores.TARGET).apply()
+                return saved + Stores.TARGET
+            }
+            return saved
+        }
+        set(v) = prefs.edit().putStringSet("stores", v).putBoolean("target_added", true).apply()
 
     /** Also list stores that were not picked, below the picked ones. */
     var showOtherStores: Boolean

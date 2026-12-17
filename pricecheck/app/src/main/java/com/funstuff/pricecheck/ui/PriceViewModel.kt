@@ -10,6 +10,8 @@ import com.funstuff.pricecheck.data.HttpException
 import com.funstuff.pricecheck.data.Matching
 import com.funstuff.pricecheck.data.PriceBook
 import com.funstuff.pricecheck.data.PriceRepository
+import com.funstuff.pricecheck.data.PriceResult
+import com.funstuff.pricecheck.data.Refine
 import com.funstuff.pricecheck.data.SavedPrice
 import com.funstuff.pricecheck.data.SearchOutcome
 import com.funstuff.pricecheck.data.Settings
@@ -41,6 +43,10 @@ class PriceViewModel(app: Application) : AndroidViewModel(app) {
     var outcome by mutableStateOf<SearchOutcome?>(null)
         private set
 
+    /** "Narrow it down" options turned on for the current search (keys from [Refine]). */
+    var refine by mutableStateOf(emptySet<String>())
+        private set
+
     var krogerStatus by mutableStateOf(settings.krogerLocationName.ifBlank { null })
         private set
     var krogerChecking by mutableStateOf(false)
@@ -55,10 +61,11 @@ class PriceViewModel(app: Application) : AndroidViewModel(app) {
         recent = (listOf(term) + recent.filterNot { it.equals(term, true) }).take(8)
         settings.recentSearches = recent
         searchJob?.cancel()
+        refine = emptySet()
         searchJob = viewModelScope.launch {
             loading = true
             try {
-                outcome = repo.search(term)
+                outcome = repo.search(term).let { o -> o.copy(groups = groupsFor(o.results)) }
             } finally {
                 loading = false
             }
@@ -70,7 +77,21 @@ class PriceViewModel(app: Application) : AndroidViewModel(app) {
         loading = false
         outcome = null
         query = ""
+        refine = emptySet()
     }
+
+    fun toggleRefine(key: String) {
+        refine = if (key in refine) refine - key else refine + key
+        regroup()
+    }
+
+    fun clearRefine() {
+        refine = emptySet()
+        regroup()
+    }
+
+    private fun groupsFor(results: List<PriceResult>) =
+        PriceRepository.group(Refine.filter(results, refine), picked, showOtherStores)
 
     fun updateZip(value: String) {
         zip = value.filter { it.isDigit() }.take(5)
@@ -91,7 +112,7 @@ class PriceViewModel(app: Application) : AndroidViewModel(app) {
 
     private fun regroup() {
         val o = outcome ?: return
-        outcome = o.copy(groups = PriceRepository.group(o.results, picked, showOtherStores))
+        outcome = o.copy(groups = groupsFor(o.results))
     }
 
     fun savePrice(store: String, item: String, price: Double, unit: String) {
@@ -104,7 +125,7 @@ class PriceViewModel(app: Application) : AndroidViewModel(app) {
         val results = o.results.filterNot {
             it.source == r.source && it.store == r.store && it.name.equals(r.name, true)
         } + r
-        outcome = o.copy(results = results, groups = PriceRepository.group(results, picked, showOtherStores))
+        outcome = o.copy(results = results, groups = groupsFor(results))
     }
 
     fun deleteSaved(p: SavedPrice) {
